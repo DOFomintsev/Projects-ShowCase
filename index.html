@@ -147,8 +147,22 @@ body.presenting .stage{min-height:calc(100svh - 76px)}
 body.presenting .gallery-link{display:none}
 @media(max-width:760px){.gallery-link{bottom:35px}}
 @media(max-width:360px){.gallery-link{left:46%;font-size:.72rem}}
+
+.story-film{grid-column:1/-1;margin:0;padding:clamp(14px,3vw,32px);border:1px solid rgba(226,200,153,.24);border-radius:20px;background:#141211;color:#f8f2e7}
+.story-film figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;font-size:clamp(16px,2vw,20px)}
+.story-film figcaption time{color:#d9c6a9;font-size:14px;font-variant-numeric:tabular-nums}
+.story-film-screen{position:relative;overflow:hidden;border-radius:12px;background:#0d0b0a;aspect-ratio:16/9}
+.story-film video,.story-film-play{display:block;width:100%;height:100%}
+.story-film-play{position:absolute;inset:0;border:0;background:#0002;color:#fff4db;cursor:pointer;display:grid;place-items:center}
+.story-film-play[hidden]{display:none}
+.story-film-play span{display:grid;place-items:center;width:clamp(54px,8vw,82px);aspect-ratio:1;border:1px solid #e7cd99;border-radius:50%;background:#100d0ae8;box-shadow:0 4px 24px #0008;font-size:clamp(20px,4vw,27px);transition:background .2s,color .2s}
+.story-film-play:hover span,.story-film-play:focus-visible span{background:#e7cd99;color:#15110c}
+.story-film-play:focus-visible{outline:2px solid #fff4db;outline-offset:-4px}
+.story-film-error{margin:12px 0 0;color:#e7cd99}
+.story-film-error a{color:inherit;text-decoration:underline}
+@media(prefers-reduced-motion:reduce){.story-film-play span{transition:none}}
 </style>
-  
+
 </head>
 <body>
   <header class="top">
@@ -325,6 +339,15 @@ body.presenting .gallery-link{display:none}
           </button>
           <figcaption>Задание на доске</figcaption>
         </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-sofia"><strong>Видеопрезентация</strong><time datetime="PT44S">0:44</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/sofia.jpg" data-video="./videos/sofia.mp4" aria-labelledby="film-sofia" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/sofia.mp4">Открыть MP4</a></p>
+        </figure>
       </article>
       <article class="story scene--lowcost" hidden>
         <div class="story-copy">
@@ -342,6 +365,15 @@ body.presenting .gallery-link{display:none}
             <span class="zoom" aria-hidden="true">↗</span>
           </button>
           <figcaption>Брендовая обложка LowestCostBot</figcaption>
+        </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-lowestcost"><strong>Видеопрезентация</strong><time datetime="PT86S">1:26</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/lowestcost.jpg" data-video="./videos/lowestcost.mp4" aria-labelledby="film-lowestcost" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/lowestcost.mp4">Открыть MP4</a></p>
         </figure>
       </article>
       <article class="story scene--family" hidden>
@@ -361,6 +393,15 @@ body.presenting .gallery-link{display:none}
           </button>
           <figcaption>Иллюстрация семейного архива</figcaption>
         </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-family"><strong>Видеопрезентация</strong><time datetime="PT38S">0:38</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/family.jpg" data-video="./videos/family.mp4" aria-labelledby="film-family" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/family.mp4">Открыть MP4</a></p>
+        </figure>
       </article>
       <article class="story scene--content" hidden>
         <div class="story-copy">
@@ -378,6 +419,15 @@ body.presenting .gallery-link{display:none}
             <span class="zoom" aria-hidden="true">↗</span>
           </button>
           <figcaption>Пример вертикальной Stories от ContentZ</figcaption>
+        </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-contentz"><strong>Видеопрезентация</strong><time datetime="PT45S">0:45</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/contentz.jpg" data-video="./videos/contentz.mp4" aria-labelledby="film-contentz" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/contentz.mp4">Открыть MP4</a></p>
         </figure>
       </article>
       <article class="story scene--safe" hidden>
@@ -397,6 +447,15 @@ body.presenting .gallery-link{display:none}
           </button>
           <figcaption>Иллюстрация личного сейфа</figcaption>
         </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-safe"><strong>Видеопрезентация</strong><time datetime="PT45S">0:45</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/safe.jpg" data-video="./videos/safe.mp4" aria-labelledby="film-safe" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/safe.mp4">Открыть MP4</a></p>
+        </figure>
       </article>
       <article class="story scene--balance" hidden>
         <div class="story-copy">
@@ -414,6 +473,15 @@ body.presenting .gallery-link{display:none}
             <span class="zoom" aria-hidden="true">↗</span>
           </button>
           <figcaption>Аналитика с демонстрационными суммами</figcaption>
+        </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-balance"><strong>Видеопрезентация</strong><time datetime="PT83S">1:23</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/balance.jpg" data-video="./videos/balance.mp4" aria-labelledby="film-balance" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/balance.mp4">Открыть MP4</a></p>
         </figure>
       </article>
       <article class="story scene--farma" hidden>
@@ -433,6 +501,15 @@ body.presenting .gallery-link{display:none}
           </button>
           <figcaption>Экран подключения домашней аптечки</figcaption>
         </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-farma"><strong>Видеопрезентация</strong><time datetime="PT73S">1:13</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/farma.jpg" data-video="./videos/farma.mp4" aria-labelledby="film-farma" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/farma.mp4">Открыть MP4</a></p>
+        </figure>
       </article>
       <article class="story scene--svoboda" hidden>
         <div class="story-copy">
@@ -450,6 +527,15 @@ body.presenting .gallery-link{display:none}
             <span class="zoom" aria-hidden="true">↗</span>
           </button>
           <figcaption>Прототип экрана с вымышленными данными</figcaption>
+        </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-svoboda"><strong>Видеопрезентация</strong><time datetime="PT96S">1:36</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/svoboda.jpg" data-video="./videos/svoboda.mp4" aria-labelledby="film-svoboda" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/svoboda.mp4">Открыть MP4</a></p>
         </figure>
       </article>
       <article class="story scene--reels" hidden>
@@ -487,6 +573,15 @@ body.presenting .gallery-link{display:none}
           </button>
           <figcaption>Интерактивная 3D-ферма</figcaption>
         </figure>
+
+        <figure class="story-film">
+          <figcaption id="film-antcam"><strong>Видеопрезентация</strong><time datetime="PT45S">0:45</time></figcaption>
+          <div class="story-film-screen">
+            <video playsinline preload="none" poster="./videos/antcam.jpg" data-video="./videos/antcam.mp4" aria-labelledby="film-antcam" width="1280" height="720"></video>
+            <button type="button" class="story-film-play" aria-label="Смотреть видеопрезентацию"><span aria-hidden="true">▶</span></button>
+          </div>
+          <p class="story-film-error" hidden>Видео не загрузилось. <a href="./videos/antcam.mp4">Открыть MP4</a></p>
+        </figure>
       </article>
     </section>
   </main>
@@ -510,6 +605,7 @@ let current = 0;
 function selectSlide(index) {
   const next = (index + scenes.length) % scenes.length;
   if (next === current) return;
+  stories[current].querySelector("video")?.pause();
   current = next;
   scenes.forEach((scene, position) => {
     const selected = position === current;
@@ -521,6 +617,24 @@ function selectSlide(index) {
   });
   document.querySelector("#current-index").textContent = String(current + 1).padStart(2, "0");
 }
+
+
+document.querySelectorAll(".story-film").forEach(film => {
+  const video = film.querySelector("video");
+  const play = film.querySelector(".story-film-play");
+  const error = film.querySelector(".story-film-error");
+  play.addEventListener("click", () => {
+    error.hidden = true;
+    video.src = video.dataset.video;
+    video.controls = true;
+    play.hidden = true;
+    video.focus();
+    video.play().catch(() => {
+      if (video.error) error.hidden = false;
+    });
+  });
+  video.addEventListener("error", () => { error.hidden = false; });
+});
 
 function step(delta) {
   selectSlide(current + delta);
@@ -555,7 +669,7 @@ document.addEventListener("fullscreenchange", () => {
   if (!document.fullscreenElement) setPresenting(false);
 });
 document.addEventListener("keydown", event => {
-  if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.target.closest?.(".story-film") || dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
     event.preventDefault();
     step(event.key === "ArrowLeft" ? -1 : 1);
