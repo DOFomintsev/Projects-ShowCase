@@ -623,15 +623,35 @@ document.querySelectorAll(".story-film").forEach(film => {
   const video = film.querySelector("video");
   const play = film.querySelector(".story-film-play");
   const error = film.querySelector(".story-film-error");
-  play.addEventListener("click", () => {
+  const icon = play.querySelector("span");
+  play.addEventListener("click", async () => {
     error.hidden = true;
-    video.src = video.dataset.video;
-    video.controls = true;
-    play.hidden = true;
-    video.focus();
-    video.play().catch(() => {
-      if (video.error) error.hidden = false;
-    });
+    play.disabled = true;
+    play.setAttribute("aria-label", "Видео загружается");
+    icon.textContent = "…";
+    try {
+      if (location.protocol === "file:") {
+        video.src = video.dataset.video;
+      } else {
+        const response = await fetch(video.dataset.video);
+        if (!response.ok) throw new Error("Видео не загрузилось");
+        video.src = URL.createObjectURL(await response.blob());
+      }
+      video.controls = true;
+      play.hidden = true;
+      if (!film.closest(".story").hidden) {
+        video.focus();
+        await video.play().catch(() => {
+          if (video.error) error.hidden = false;
+        });
+      }
+    } catch {
+      error.hidden = false;
+    } finally {
+      play.disabled = false;
+      play.setAttribute("aria-label", "Смотреть видеопрезентацию");
+      icon.textContent = "▶";
+    }
   });
   video.addEventListener("error", () => { error.hidden = false; });
 });
